@@ -1,3 +1,4 @@
+using BasketballGame.Camera;
 using BasketballGame.Scoreboard;
 using UnityEngine;
 
@@ -10,6 +11,8 @@ namespace BasketballGame.World
         
         [SerializeField]
         private ScoreboardAnimation scoreboardAnimation;
+        [SerializeField]
+        private CameraShake cameraShake;
         private void Awake()
         {
             if (Instance == null)
@@ -26,6 +29,7 @@ namespace BasketballGame.World
         public void PlayScoreAnimation()
         {
             scoreboardAnimation.OnScore();
+            cameraShake.Shake();
         }
     }
 }

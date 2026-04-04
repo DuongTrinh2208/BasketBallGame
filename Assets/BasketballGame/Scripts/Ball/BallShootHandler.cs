@@ -6,6 +6,9 @@ namespace BasketballGame.Ball
     public class BallShootHandler : BallComponent
     {
         private WorldSystem WorldSystem => WorldSystem.Instance;
+        
+        [SerializeField]
+        private BallTrail ballTrail;
         public void Shoot(Vector3 velocity, float backSpinTorque = 0f, Transform shootReference = null)
         {
             transform.SetParent(WorldSystem.root);
@@ -21,6 +24,8 @@ namespace BasketballGame.Ball
             {
                 Rigidbody.AddTorque(-shootReference.right * backSpinTorque, ForceMode.Impulse);
             }
+            
+            ballTrail.PlayTrail();
         }
     }
 }
