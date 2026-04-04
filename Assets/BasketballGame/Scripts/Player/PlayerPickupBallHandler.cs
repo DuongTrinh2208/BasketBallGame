@@ -5,12 +5,15 @@ namespace BasketballGame.Player
 {
     public class PlayerPickupBallHandler : MonoBehaviour
     {
+        private PlayerService PlayerService => PlayerService.Instance;
+        
         [SerializeField] private Transform ballHoldPoint;
         [SerializeField] private float pickupRange = 2f;
         [SerializeField] private LayerMask ballLayer;
 
         private BallPickupHandler _currentBall;
 
+        public bool HasBall => _currentBall != null;
         private void Update()
         {
             if (Input.GetKeyDown(KeyCode.E))
@@ -35,6 +38,7 @@ namespace BasketballGame.Player
                 return;
 
             PickupBall(ball);
+            PlayerService.OnPickUpBall(ball.gameObject);
         }
 
         private void PickupBall(BallPickupHandler ball)
@@ -47,6 +51,7 @@ namespace BasketballGame.Player
         {
             _currentBall.Detach();
             _currentBall = null;
+            PlayerService.OnDropBall();
         }
     }
 }
