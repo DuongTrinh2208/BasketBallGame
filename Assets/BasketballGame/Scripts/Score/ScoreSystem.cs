@@ -9,6 +9,8 @@ namespace BasketballGame.Score
         
         private ScoreSession _session;
 
+        [SerializeField]
+        private ScoreTracker scoreTracker;
         private void Start()
         {
             Init();
@@ -28,6 +30,7 @@ namespace BasketballGame.Score
         public void AddScore(int score)
         {
             _session.AddScore(score);
+            scoreTracker.TrackScore(GetScore());
         }
 
         public int GetScore()

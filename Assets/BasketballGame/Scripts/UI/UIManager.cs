@@ -13,6 +13,9 @@ namespace BasketballGame.UI
         [SerializeField]
         private ScorePopup scorePopup;
         
+        [SerializeField]
+        private TextMessage textMessage;
+        
         void Start()
         {
             if (Instance == null)
@@ -35,6 +38,12 @@ namespace BasketballGame.UI
         {
             var popup = Instantiate(scorePopup, transform);
             popup.Play(message);
+        }
+        
+        public void PlayTextMessage(string message)
+        {
+            textMessage.SetMessage(message);
+            textMessage.PlayFadeAnim();
         }
     }
 }

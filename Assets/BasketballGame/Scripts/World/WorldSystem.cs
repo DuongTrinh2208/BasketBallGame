@@ -1,5 +1,6 @@
 using BasketballGame.Camera;
 using BasketballGame.Scoreboard;
+using Cysharp.Threading.Tasks;
 using UnityEngine;
 
 namespace BasketballGame.World
@@ -13,6 +14,8 @@ namespace BasketballGame.World
         private ScoreboardAnimation scoreboardAnimation;
         [SerializeField]
         private CameraShake cameraShake;
+        [SerializeField]
+        private ScoreboardMovement scoreboardMovement;
         private void Awake()
         {
             if (Instance == null)
@@ -30,6 +33,23 @@ namespace BasketballGame.World
         {
             scoreboardAnimation.OnScore();
             cameraShake.Shake();
+        }
+
+        public async UniTask PlayScoreboardMovement(int thresholdIndex)
+        {
+            await scoreboardMovement.BackToOriginal();
+            switch (thresholdIndex)
+            {
+                case 1:
+                    scoreboardMovement.PlayHorizontalMovement();
+                    break;
+                case 2:
+                    scoreboardMovement.PlayCrossMovement();
+                    break;
+                case 3:
+                    scoreboardMovement.PlayRandomMovement();
+                    break;
+            }
         }
     }
 }
