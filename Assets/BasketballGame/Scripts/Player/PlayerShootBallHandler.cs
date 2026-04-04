@@ -5,6 +5,8 @@ namespace BasketballGame.Player
 {
     public class PlayerShootBallHandler : MonoBehaviour
     {
+        private PlayerService PlayerService => PlayerService.Instance;
+        
         [SerializeField] 
         private Transform shootOrigin;
         [SerializeField] 
@@ -34,6 +36,7 @@ namespace BasketballGame.Player
             if (_ballShootHandler == null)
             {
                 _isAiming = false;
+                aimArc.EnableArc(false);
                 return;
             }
             
@@ -80,6 +83,8 @@ namespace BasketballGame.Player
             
             _ballShootHandler = null;
             _isAiming = false;
+            
+            PlayerService.OnShootBall();
         }
 
         private Vector3 GetShotVelocity()

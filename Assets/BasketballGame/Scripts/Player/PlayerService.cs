@@ -11,6 +11,8 @@ namespace BasketballGame.Player
         private PlayerPickupBallHandler pickupBallHandler;
         [SerializeField] 
         private PlayerShootBallHandler shootBallHandler;
+        [SerializeField]
+        private PlayerPickupBallAnimation pickupBallAnimation;
         private void Awake()
         {
             if (Instance == null)
@@ -24,11 +26,18 @@ namespace BasketballGame.Player
         public void OnPickUpBall(GameObject ball)
         {
             shootBallHandler.SetBallHandler(ball.GetComponent<BallShootHandler>());
+            pickupBallAnimation.SetHolding(true);
         }
 
         public void OnDropBall()
         {
             shootBallHandler.SetBallHandler(null);
+            pickupBallAnimation.SetHolding(false);
+        }
+
+        public void OnShootBall()
+        {
+            pickupBallAnimation.SetHolding(false);
         }
         
         private void OnDestroy()
