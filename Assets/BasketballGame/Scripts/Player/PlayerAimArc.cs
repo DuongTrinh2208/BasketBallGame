@@ -29,7 +29,7 @@ namespace BasketballGame.Player
             for (int i = 0; i < arcPoints; i++)
             {
                 float t = i * arcTimeStep;
-                Vector3 point = startPosition + velocity * t + 0.5f * Physics.gravity * t * t;
+                Vector3 point = startPosition + velocity * t + Physics.gravity * (0.5f * t * t);
                 arcLine.SetPosition(i, point);
             }
         }
